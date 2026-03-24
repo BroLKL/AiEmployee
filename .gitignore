@@ -1,0 +1,9 @@
+backend/.venv/
+backend/runtime/
+backend/.env
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.pyc

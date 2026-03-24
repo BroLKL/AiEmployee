@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+openai
+pillow
+pytesseract
+pyautogui
+mss
+playwright

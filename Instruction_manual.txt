@@ -1,0 +1,33 @@
+conda activate ai-employee
+cd /d E:\AIEmployees
+cd backend
+copy .env.example .env
+uvicorn app.main:app --host 0.0.0.0 --port 8010 --reload
+
+
+cd /d E:\AIEmployees\frontend
+npm install
+npm run dev
+
+
+1.powershell -ExecutionPolicy Bypass -File .\restart-dev.ps1
+先停掉旧的前后端进程
+再启动后端
+再启动前端
+自动检查后端健康接口
+
+2.powershell -ExecutionPolicy Bypass -File .\start-backend.ps1
+进入 backend
+如果没有 .venv 就创建虚拟环境
+安装 requirements.txt
+启动 uvicorn app.main:app --port 8010
+
+3.powershell -ExecutionPolicy Bypass -File .\start-frontend.ps1
+进入 frontend
+执行 npm install
+执行 npm run dev
+
+4.powershell -ExecutionPolicy Bypass -File .\stop-dev.ps1
+关闭 uvicorn
+关闭 vite
+清理端口 8010、5173、5174
